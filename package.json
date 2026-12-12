@@ -1,0 +1,14 @@
+{
+  "name": "displayx",
+  "productName": "DisplayX",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo"
+  },
+  "devDependencies": {
+    "electron": "45.7.0"
+  }
+}

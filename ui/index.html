@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+  <title>DisplayX</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body class="application">
+  <header class="top">
+    <div class="top-content">
+      <div class="brand"><span class="mark" aria-hidden="true"></span> DisplayX <span id="demo" title="Tryb demonstracyjny" hidden>Demo</span></div>
+      <div class="top-actions">
+        <span id="activity-indicator" class="activity-indicator" role="progressbar"
+          aria-label="Trwa operacja" title="Trwa operacja" hidden></span>
+        <button id="identify" type="button">Identyfikuj monitory</button>
+        <button id="refresh" type="button">Odśwież monitory</button>
+      </div>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <nav aria-label="Widoki aplikacji">
+        <button id="profiles-nav" type="button" aria-controls="profiles-view" aria-current="page">
+          <span class="nav-icon profiles-icon" aria-hidden="true"></span> Profile
+        </button>
+        <button id="monitors-nav" type="button" aria-controls="monitors-view">
+          <span class="nav-icon monitors-icon" aria-hidden="true"></span> Monitory
+        </button>
+        <button id="settings-nav" type="button" aria-controls="settings-view">
+          <span class="nav-icon settings-icon" aria-hidden="true"></span> Ustawienia
+        </button>
+      </nav>
+    </aside>
+    <main>
+      <div class="main-content">
+        <section id="profiles-view" aria-labelledby="profiles-title">
+          <div class="view-heading">
+            <div>
+              <h1 id="profiles-title">Profile wejść</h1>
+              <p class="intro">Przełącz zapisane wejścia monitorów jednym kliknięciem.</p>
+            </div>
+            <div class="view-actions">
+              <button id="import" type="button">Importuj profile</button>
+              <button id="export" type="button">Eksportuj profile</button>
+              <button id="new" class="primary" type="button">+ Nowy profil</button>
+            </div>
+          </div>
+          <div id="profiles" class="stack"></div>
+        </section>
+        <section id="monitors-view" aria-labelledby="monitors-title" hidden>
+          <div class="view-heading">
+            <h1 id="monitors-title">Monitory</h1>
+            <button id="refresh-inputs" type="button">Odśwież listy wejść</button>
+          </div>
+          <div id="monitors" class="stack"></div>
+          <p id="quick-inputs-status" class="hint" role="status"></p>
+        </section>
+        <section id="settings-view" aria-labelledby="settings-title" hidden>
+          <div class="view-heading"><h1 id="settings-title">Ustawienia</h1></div>
+          <div class="stack">
+            <div class="card setting-row">
+              <div>
+                <label class="setting-label" for="autostart-setting">Uruchamiaj po zalogowaniu do Windows</label>
+                <p id="autostart-hint" class="hint">Aplikacja uruchomi się w zasobniku.</p>
+              </div>
+              <input id="autostart-setting" type="checkbox" aria-describedby="autostart-hint" disabled>
+            </div>
+            <div class="card setting-row">
+              <div>
+                <label class="setting-label" for="shortcut-setting">Skrót globalny</label>
+                <p id="shortcut-hint" class="hint">Przełącza na następny zapisany profil.</p>
+              </div>
+              <div class="input-picker settings-picker">
+                <select id="shortcut-setting" aria-describedby="shortcut-hint" disabled></select>
+              </div>
+            </div>
+          </div>
+          <p id="settings-status" role="status" aria-live="polite"></p>
+        </section>
+        <p id="status" role="status" aria-live="polite"></p>
+      </div>
+    </main>
+  </div>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="form">
+      <div class="dialog-heading">
+        <h2 id="editor-title">Nowy profil</h2>
+        <span id="editor-loading" class="activity-indicator" role="progressbar" aria-label="Pobieranie wejść" hidden></span>
+      </div>
+      <label class="field" for="name">Nazwa profilu</label>
+      <input id="name" maxlength="80" placeholder="np. Komputer służbowy" required>
+      <div id="targets" class="stack"></div>
+      <button id="capture" type="button">Wstaw bieżące wejścia</button>
+      <p id="editor-progress" class="hint" role="status"></p>
+      <p id="editor-status" role="status"></p>
+      <div class="actions">
+        <button id="cancel" type="button">Anuluj</button>
+        <button class="primary" type="submit">Zapisz profil</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="input-dialog" aria-labelledby="input-title">
+    <form id="input-form">
+      <div class="dialog-heading">
+        <h2 id="input-title">Zmień wejście monitora</h2>
+        <span id="input-loading" class="activity-indicator" role="progressbar" aria-label="Pobieranie wejść" hidden></span>
+      </div>
+      <p id="input-monitor" class="hint"></p>
+      <label class="field" for="monitor-input">Wejście sygnału</label>
+      <div class="input-picker"><select id="monitor-input" required></select></div>
+      <input id="input-code" aria-label="Kod wejścia VCP" placeholder="np. 0x11" hidden>
+      <p id="input-progress" class="hint" role="status"></p>
+      <p id="input-error" role="status"></p>
+      <div class="actions">
+        <button id="input-cancel" type="button">Anuluj</button>
+        <button class="primary" type="submit">Przełącz</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
