@@ -6,7 +6,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "demo": "electron . --demo"
+    "demo": "electron . --demo",
+    "dev": "node scripts/dev.js"
   },
   "devDependencies": {
     "electron": "45.7.0"

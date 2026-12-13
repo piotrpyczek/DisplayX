@@ -40,3 +40,7 @@ Tryb demonstracyjny używa dwóch symulowanych monitorów i osobnego pliku profi
 ```powershell
 npm.cmd run demo
 ```
+
+## Praca nad kodem
+
+`npm.cmd run dev` uruchamia aplikację i automatycznie restartuje jej okno po zapisaniu pliku interfejsu, procesu Electron lub obsługi DDC/CI. Zatrzymaj sesję skrótem **Ctrl+C**. Żeby pracować z symulowanymi monitorami, użyj `npm.cmd run dev -- --demo`.
