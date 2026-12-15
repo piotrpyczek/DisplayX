@@ -44,3 +44,7 @@ npm.cmd run demo
 ## Praca nad kodem
 
 `npm.cmd run dev` uruchamia aplikację i automatycznie restartuje jej okno po zapisaniu pliku interfejsu, procesu Electron lub obsługi DDC/CI. Zatrzymaj sesję skrótem **Ctrl+C**. Żeby pracować z symulowanymi monitorami, użyj `npm.cmd run dev -- --demo`.
+
+## Wersja przenośna Windows
+
+Po zainstalowaniu zależności wykonaj `npm.cmd run build:win`. W Eksploratorze otwórz plik `DisplayX.exe` w katalogu `dist/DisplayX`. Przy przenoszeniu aplikacji skopiuj cały katalog. Zamknij aplikację przed zbudowaniem nowej wersji w tym samym katalogu. Do uruchomienia gotowej aplikacji nie potrzeba Node.js.
