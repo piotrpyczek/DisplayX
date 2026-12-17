@@ -444,6 +444,17 @@ if (!app.requestSingleInstanceLock()) {
       backgroundColor: '#1c1c1c', autoHideMenuBar: true,
       webPreferences: { preload: path.join(__dirname, 'preload.js'), sandbox: true },
     });
+    const notifyDisplaysChanged = () => {
+      if (!window.isDestroyed()) window.webContents.send('displays:changed');
+    };
+    if (!demo) {
+      screen.on('display-added', notifyDisplaysChanged);
+      screen.on('display-removed', notifyDisplaysChanged);
+      window.once('closed', () => {
+        screen.removeListener('display-added', notifyDisplaysChanged);
+        screen.removeListener('display-removed', notifyDisplaysChanged);
+      });
+    }
     tray = new Tray(trayIcon());
     tray.setToolTip(productName);
     updateTrayMenu = (profiles) => {

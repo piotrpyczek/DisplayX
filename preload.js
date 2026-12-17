@@ -2,6 +2,9 @@ const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('monitor', {
   scan: () => ipcRenderer.invoke('scan'),
+  onDisplaysChanged: (callback) => {
+    ipcRenderer.on('displays:changed', () => callback());
+  },
   readSettings: () => ipcRenderer.invoke('settings:read'),
   setAutostart: (enabled) => ipcRenderer.invoke('settings:autostart', enabled),
   setShortcut: (shortcut) => ipcRenderer.invoke('settings:shortcut', shortcut),

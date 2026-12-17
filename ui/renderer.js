@@ -18,7 +18,9 @@ let switchingMonitor;
 let fields = [];
 const knownInputs = new Map();
 const requestedInputs = new Map();
-let recheckTimer;
+const switchFollowUpScans = 3;
+let monitorRefreshTimer;
+let pendingMonitorScans = 0;
 let capabilitiesRequest;
 let settings;
 let settingsBusy = false;
@@ -32,6 +34,7 @@ function setActivity(operation, running) {
 function setBusy(running) {
   busy = running;
   setActivity('action', running);
+  if (!running) resumeMonitorRefresh();
 }
 
 function monitorName(monitor) {
@@ -221,31 +224,36 @@ function rememberRequestedInputs(entries, results) {
   renderMonitors();
 }
 
-function scheduleInputRecheck() {
-  clearTimeout(recheckTimer);
-  if (!requestedInputs.size) return;
-  recheckTimer = setTimeout(async () => {
-    if (!requestedInputs.size) return;
-    if (busy) {
-      scheduleInputRecheck();
-      return;
-    }
+function resumeMonitorRefresh() {
+  if (pendingMonitorScans && monitorRefreshTimer === undefined && !busy && !activity.has('recheck')) {
+    scheduleMonitorRefresh();
+  }
+}
+
+function scheduleMonitorRefresh(scans = 1) {
+  pendingMonitorScans = Math.max(pendingMonitorScans, scans);
+  clearTimeout(monitorRefreshTimer);
+  monitorRefreshTimer = setTimeout(async () => {
+    monitorRefreshTimer = undefined;
+    if (busy || activity.has('recheck')) return;
+    pendingMonitorScans--;
     setActivity('recheck', true);
     try {
       await refresh();
-      renderMonitors();
+      render();
     } catch {
-      // A later read can still confirm the requested source.
+      // Windows may still be updating the available displays.
     } finally {
       setActivity('recheck', false);
+      resumeMonitorRefresh();
     }
-  }, 1200);
+  }, 1500);
 }
 
 async function refreshAfterSwitch(summary) {
   $('status').textContent = summary;
   try { await refresh(); } catch { summary += '\nNie udało się odświeżyć listy monitorów.'; }
-  scheduleInputRecheck();
+  scheduleMonitorRefresh(switchFollowUpScans);
   return summary;
 }
 
@@ -514,9 +522,10 @@ $('form').addEventListener('submit', async (event) => {
 });
 
 $('demo').hidden = !demo;
+api.onDisplaysChanged(() => scheduleMonitorRefresh());
 api.onTrayApplied((entries, results) => {
   rememberRequestedInputs(entries, results);
-  if (busy) scheduleInputRecheck();
+  if (busy) scheduleMonitorRefresh(switchFollowUpScans);
   else perform(() => refreshAfterSwitch('Profil zastosowany z menu zasobnika.'));
 });
 perform(async () => {
