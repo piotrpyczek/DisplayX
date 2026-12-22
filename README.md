@@ -48,3 +48,9 @@ npm.cmd run demo
 ## Wersja przenośna Windows
 
 Po zainstalowaniu zależności wykonaj `npm.cmd run build:win`. W Eksploratorze otwórz plik `DisplayX.exe` w katalogu `dist/DisplayX`. Przy przenoszeniu aplikacji skopiuj cały katalog. Zamknij aplikację przed zbudowaniem nowej wersji w tym samym katalogu. Do uruchomienia gotowej aplikacji nie potrzeba Node.js.
+
+## Instalator Windows
+
+Zainstaluj [Inno Setup 7](https://jrsoftware.org/inno-setup/downloads) i użyj Node.js x64. Po zainstalowaniu zależności projektu wykonaj `npm.cmd run build:installer`. Gotowy plik znajdziesz w `dist/DisplayX-Setup.exe`. Jeżeli kompilator jest w niestandardowym katalogu, ustaw `INNO_SETUP_COMPILER` na pełną ścieżkę do `ISCC.exe`.
+
+Instalator kopiuje DisplayX na konto bieżącego użytkownika i dodaje skrót w menu Start. Program można odinstalować w ustawieniach Windows. Profile i ustawienia pozostają w `%APPDATA%\DisplayX` po instalacji, aktualizacji i odinstalowaniu. Jeśli autostart wskazywał plik `DisplayX.exe` z wersji przenośnej, instalator przekieruje ten wpis na zainstalowaną kopię.

@@ -8,6 +8,7 @@
     "start": "electron .",
     "dev": "node scripts/dev.js",
     "build:win": "node scripts/build-win.js",
+    "build:installer": "node scripts/build-win.js --installer",
     "demo": "electron . --demo"
   },
   "devDependencies": {
